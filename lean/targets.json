@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-114414-F11E-ConverseOfWolstenholmesTheorem",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c4e15b4c6ba20fe9b4c6aee7743f4f802b943ab075ffa8b97faf2f1dfa8f73dd",
+      "source": {
+        "revision": "3341c2451cd3cbf9c0eb17c878ed3dc52588896b",
+        "path": "README.md",
+        "sha256": "1b5f3d9060b5c10cb722913d67d8400224672e509ded158fdfe21757a53deaf7",
+        "authors": [
+          "James P. Jones"
+        ],
+        "locator": "Section 1, printed page 381 (PDF page 1). The sentence attributing the absence of composite solutions to J. P. Jones immediately follows the cubic congruence.",
+        "prior_credit": "James P. Jones posed the converse, recorded by Richard K. Guy in 1981 and stated as a conjecture by Richard J. McIntosh in 1995. The first proposal year is undetermined. McIntosh reported a finite search. Trevisan and Weber, Helou and Terjanian, and Hussein proved exclusions for particular families."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every composite positive integer $n$, the following holds.\n\n$$\\binom{2n-1}{n-1}\\not\\equiv 1 \\pmod{n^3}$$",
+          "title": "Converse of Wolstenholme’s Theorem",
+          "value": "Wolstenholme’s theorem gives a binomial congruence for primes at least five. The converse asks whether the same congruence can hold at a composite integer. A proof would make the congruence a characterization of primes at least five among integers greater than one."
+        },
+        "zh": {
+          "statement": "对每个合数 $n$，下式成立。\n\n$$\\binom{2n-1}{n-1}\\not\\equiv 1 \\pmod{n^3}$$",
+          "title": "Wolstenholme 定理的逆命题",
+          "value": "Wolstenholme 定理给出了大于等于五的素数满足的一条二项式系数同余。逆命题问合数能否满足同一条同余。若猜想成立，这条同余就能在大于一的整数中刻画大于等于五的素数。"
+        }
+      }
+    }
+  }
 }
