@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "0 与 1 都不满足严格下界。2 和 3 因素性退出合数域，4 作为第一个合数进入目标。",
+      "clause": "en-domain",
+      "conclusion": "“the following holds” 将后续否定同余置于两个蕴含的末端，每个合数各自须满足一次结论。",
+      "definitions": "“composite positive integer” 在此指大于一且非素数的整数。以 ℕ 表示正合数没有引入额外对象。",
+      "dependencies": "全称绑定、自然数次序和 Nat.Prime 即可表达该域。原刊的搜索范围没有变成 Lean 假设。",
+      "hypotheses": "全称前件先要求 1<n，再要求 ¬ Nat.Prime n，正好筛出英文所指的正合数。",
+      "nonvacuity": "4 满足两条前件。9 和 15 分别显示奇素数平方与多个不同素因子的整数也在域内。",
+      "quantifiers": "“For every” 对唯一的自然数变量 n 作无上界的全称量化，覆盖所有满足合数条件的 n。",
+      "scope_and_credit": "McIntosh 印本第 381 页把无合数解的全称猜想归于 Jones。该页的十亿界用于记录有限核查。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "从 n>1 得 n≥2，因此 2n−1 和 n−1 都按通常减法求值，且下标在合理范围内。",
+      "clause": "en-assumptions",
+      "conclusion": "假设没有要求同余成立。待证结论是对满足这两个前件的 n 排除三次幂同余。",
+      "definitions": "“nonprime natural number” 对应 n : ℕ 和 ¬ Nat.Prime n，严格不等式 n>1 与 Lean 的 1<n 相同。",
+      "dependencies": "自然数次序、减法及 Nat.Prime 足以表达假设。没有奇偶、平方因子或外部搜索的额外条件。",
+      "hypotheses": "仅称非素数会含 0 和 1。双语稿补足 n>1，使两项前件共同刻画正合数。",
+      "nonvacuity": "取 n=4 可同时满足不等式及非素性，表明两条前件可同时成立并产生实际证明义务。",
+      "quantifiers": "“The variable n” 指向题面已绑定的同一个 n。Lean 两个蕴含依次约束每一次全称实例。",
+      "scope_and_credit": "此处解释 McIntosh 转述中的 composite。Jones 的原问涵盖任意正合数，假设用于形式化这一定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=2 时 3 模 8 余 3，n=3 时 10 模 27 余 10。因而正向定理连同原猜想给出 n>1 上的充要表述。",
+      "clause": "en-congruence",
+      "conclusion": "公式的 not congruent 对应 ¬ Nat.ModEq。证明是排除合数模 n³ 余一，反例须给出余一的合数。",
+      "definitions": "Nat.choose (2 * n - 1) (n - 1) 给出通常的二项式系数。Nat.ModEq 的顺序为模数、左值、右值。",
+      "dependencies": "冻结文件从 Mathlib 使用 Nat.choose、Nat.ModEq 和自然数幂。KaTeX 严格渲染英文公式并生成 MathML。",
+      "hypotheses": "在 n>1 且 n 非素数时检验公式，三次幂模数为正，且自然数减法与题面的通常减法一致。",
+      "nonvacuity": "n=4 的二项式值为 35，模 64 仍余 35，提供方向和下标的实际检验。该计算只检验一个实例。",
+      "quantifiers": "式中上标、下标和模数复用同一个全称变量 n。右端 1 与指数 3 固定，无其他变量。",
+      "scope_and_credit": "立方模数来自第 381 页 Jones 段落。第 385 页素数平方的模 n² 结论及第 387 页必要条件分别另有适用范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "4 是首个受约束的数，0、1 由下界排除，2、3 由素性排除，范围没有缩减成奇合数。",
+      "clause": "zh-domain",
+      "conclusion": "“下式成立”要求给每个实际的合数 n 得到一个否定同余结论，和英文全称表述等价。",
+      "definitions": "中文的“合数”由下方假设说明为大于一的非素自然数，用 Nat.Prime 的否定表达。",
+      "dependencies": "定义域来自自然数和素性。已知偶数排除结论属于文献背景，不被用来缩小 Lean 的量词域。",
+      "hypotheses": "中文题面和中文假设合读得 1<n 与 n 非素数都须成立，和 Lean 的两个蕴含前件一致。",
+      "nonvacuity": "4、9、15 都满足中文“合数”的条件，分别给出偶数、奇素数平方和不同素数乘积的实例。",
+      "quantifiers": "“对每个”逐一约束自然数域内的全部合数，对 n 不设上界，也不引入见证变量。",
+      "scope_and_credit": "中文题名所称逆命题是 Jones 的三次幂同余原问，来源定位到 McIntosh 第 381 页正文。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对最小合数 4，上标为 7、下标为 3。一般 n>1 时两者都非负且 n−1 不大于 2n−1。",
+      "clause": "zh-assumptions",
+      "conclusion": "两个前件只限定待证范围。结论部分另外否定给定二项式系数模 n³ 余一。",
+      "definitions": "自然数类型是 ℕ，“满足 n>1”对应 1<n，“不是素数”对应 ¬ Nat.Prime n。",
+      "dependencies": "假设通过自然数的次序与 Nat.Prime 表达。指定 KaTeX 严格渲染中文假设中的 n 与 n>1。",
+      "hypotheses": "下界和非素性须同时成立。题面不会把任意非素数直接当成合数，例如自然数 1 因下界退出。",
+      "nonvacuity": "例如奇合数 9 有分解 3×3，并满足 1<9。它在中文和 Lean 中同样产生否定同余的义务。",
+      "quantifiers": "中文的“变量 n”延续题面唯一的全称量词，对每个自然数按顺序检查两项前件。",
+      "scope_and_credit": "双语假设落实原刊 composite 的含义。第 381 页的有限范围只修饰计算，不能成为当前变量的上界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时系数和右端都为 1，故充要版本排除 1。2、3 的余数 3、10 各异于 1，单独处理后，合格素数从 5 起。",
+      "clause": "zh-congruence",
+      "conclusion": "中文否定同余的符号逐项对应 Lean 的 ¬。要否证整个目标，可以用一个合数及其正向同余推导目标的否定。",
+      "definitions": "通常二项式系数用 Nat.choose 表达，其与 1 模 n³ 的余数相等用 Nat.ModEq 表达。",
+      "dependencies": "Mathlib 的组合数、同余和幂足以表达公式。KaTeX 0.19.1 严格渲染中文展示公式并产生 MathML。",
+      "hypotheses": "由合数前件得到 n≥2，保证 n³ 正且二项式下标合法。命题无素数平方或余因子方面的前件。",
+      "nonvacuity": "n=9 时系数为 24310，模 729 余 253。这个实际奇合数说明结论可代入，不能代替无界证明。",
+      "quantifiers": "一个合数 n 同时用于模数、上标 2n−1 与下标 n−1，没有第二个被暗中量化的数。",
+      "scope_and_credit": "中文的三次幂是 Jones 原问的模数。可核近年文献仍区分余因子有界的无限族、带上界的素数幂及有限搜索。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8152d1628e88495e0135b988b32274dd23e9987887bdf58c522705d8e520c632",
+  "repository": "lean4human/L4H-20261214-114414-F11E-ConverseOfWolstenholmesTheorem",
+  "reviewer_operation": "site-review-guaaWUZbEiaL4kl9QknuuNfgf1z57cUCbzxJnWhwYZc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "印本原件为 Richard J. McIntosh，Acta Arithmetica 71(4), 381–389 (1995)，DOI 10.4064/aa-71-4-381-389。PDF 第 1 页页脚标为 381，同段先写正向定理适用于素数 p ≥ 5 和 n < 10⁹ 的合数计算范围，接着写 J. P. Jones “has conjectured that there are no composite solutions.” 引句的先行同余是普通二项式系数模 n³ 余一。第 388 页明确说当时尚无严格证明。原刊 [9] 指向 Guy 1981 首版 B31 第 47 页，电子重印节录确有 James P. Jones 询问逆命题的句子，原公式以 McIntosh 印本判读。第 389 页 [23] 确认 Ribenboim 1989 年第二版书目，第 381 页定位到第 21 页，该引文用于补充出处。此次以第 381 页核对 McIntosh 对该页的引文定位，未取得 Ribenboim 整页的 Jones 段落。第 388 页 [12] 的 1994 年 1 月仅为私人通信日期。James P. Jones 是提问者，Guy 和 McIntosh 是文献记录者。管理引文的 sourceYear 1995 表示所引印本年份，首次提出年份未知。 https://www.impan.pl/shop/publication/transaction/download/product/108561?download.pdf#page=1 https://books.google.com/books?id=t_3lBwAAQBAJ&pg=PA47&dq=Wolstenholme\n\n清单根条目的固定 Formal Conjectures 文件为 9bc65daced6ad17f08f3fada894af359ce75c38b 的 FormalConjectures/Wikipedia/WolstenholmePrime.lean，本地源码 Git blob 摘要与登记的 8fa23ec287f937f37003752db1261ce55603cdeb 一致。第 39–41 行是素数 p>3 的正向三次幂同余，第 44–48 行定义素数 p>7 的四次幂判据，第 89–92 行断言相应集合有无穷多个元素。正向及无穷性声明在该快照均用 sorry，文件头为 Apache-2.0。这些声明的量词和条件与 Jones 的全体合数逆命题不同。冻结目标由 Mathlib 的原语陈述。 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/WolstenholmePrime.lean\n\n素数平方须区分两个模数。第 385 页式 (4)、(5) 对 n=p² 把模 n² 的同余等价为 p 处的模 p⁴ 同余，16843² 是论文报告在 n<10⁹ 内唯一的合数模平方解。该页对所有 n≥3 的模 n² 解分类仍是 McIntosh 的猜想。第 387 页说明 n=p² 若成为模 n³ 的反例，则 p 处须满足更强的模 p⁶ 同余。该页提出的无素数通过模 p⁵ 同余也是一条独立猜想。平方型反例的必要条件和 n<10⁹ 的有限核查各有自己的范围，全体合数还含高次素数幂以及含不同素因子的数。 https://www.impan.pl/shop/publication/transaction/download/product/108561?download.pdf#page=5 https://www.impan.pl/shop/publication/transaction/download/product/108561?download.pdf#page=7\n\nMeštrović 第 9 节记录了 Trevisan–Weber 定理 1 对所有正偶数的排除，以及 Helou–Terjanian 第 5 节命题 5–7 对若干合数族的处理。后者的卷期页和 DOI 已核对，命题 5 第 4 项的具体范围据 Hussein 2018 期刊原文推论 1。Hussein 的猜想 1 和命题 1 分别是整体问题与受限结论。命题 1 在奇素数 p 和满足 p^a<m<p^(a+1)<2m 的正整数 m 上，对任意正整数 b 排除 n=mp^b 在模 n 下余一，因此也排除模 n³ 余一。该论文正式出版日为 2018-11-23，支持管理引文的 open-as-of。arXiv:1802.01909v3 是 2019 年 7 月的另一篇文献，猜想 1.4 重述问题，命题 2.1 仅给出不同素数 p,q≥5 的乘积通过立方模数的双向判据，猜想 2.3–2.4 仍是猜想。 https://arxiv.org/pdf/1111.3057v2#page=19 https://doi.org/10.1016/j.jnt.2007.06.008 https://math.colgate.edu/~integers/s94/s94.pdf#page=1 https://arxiv.org/pdf/1802.01909v3#page=3\n\nHughes 的 Math Discoveries 2026-12-13 第五版副标题定位到余因子 2 至 140 和搜索至 2×10¹³，公开 PDF 的 SHA-256 与实现回执登记值一致。第 1 页定理 1 覆盖存在素因子 p 且去掉 p 的全部幂后余因子落在 2 至 140 的整数。推论 2 针对 n=p^k、k≥2、p<B，依赖对 B 以下 Wolstenholme 素数的假设，Booker 等定理 1.1 给出 B=10¹¹ 的实例。第 5 节命题 45 报告在 1<n≤2×10¹³ 内排除合数解的两路实证搜索，原文列为 Lean 之外的结果。第 6 节记录外部 Lean 的验证范围。这些结果按作者报告记录，未复跑外部形式证明或搜索。该预印本将全体合数问题列为开放。 https://mathdiscoveries.org/static/papers/wolstenholme-converse-prime-powers/2026-12-13-v5/wolstenholme-converse-prime-powers-2026-12-13-v5-paper.pdf#page=1\n\n冻结管理引文与逐题实现回执的引文、标签及登记字段一致。修订 3 的双语题面和假设与冻结稿逐字一致，目标摘要由实际 Lean 文件字节重算匹配。登记为 open-question，题面形式为 conjecture，来源为研究论文，学科为数论、素数和模算术，集合为经典名题。所核文献中未找到覆盖全体合数的完整证明或有效反例，也未找到同一冻结命题的完整外部 Lean 声明。本审查支持按开放猜想准入，证明或否证的本站验收仍以固定提交的必需 CI 和同次运行产物为准。",
+  "source_digest": "0fb60929a6c9e2359b752e4f4efd905282a2c35a1363911f31f2656f9f66b4ba",
+  "target_id": "proposition"
+}
