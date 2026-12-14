@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "c4e15b4c6ba20fe9b4c6aee7743f4f802b943ab075ffa8b97faf2f1dfa8f73dd",
       "source": {
-        "revision": "3341c2451cd3cbf9c0eb17c878ed3dc52588896b",
+        "revision": "4eb42dcdc39925e7cd9d3c894318c848f90d3da3",
         "path": "README.md",
-        "sha256": "1b5f3d9060b5c10cb722913d67d8400224672e509ded158fdfe21757a53deaf7",
+        "sha256": "0fb60929a6c9e2359b752e4f4efd905282a2c35a1363911f31f2656f9f66b4ba",
         "authors": [
           "James P. Jones"
         ],
