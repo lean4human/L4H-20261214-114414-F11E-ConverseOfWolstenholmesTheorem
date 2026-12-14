@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "c4e15b4c6ba20fe9b4c6aee7743f4f802b943ab075ffa8b97faf2f1dfa8f73dd",
-      "source": {
-        "revision": "4eb42dcdc39925e7cd9d3c894318c848f90d3da3",
-        "path": "README.md",
-        "sha256": "0fb60929a6c9e2359b752e4f4efd905282a2c35a1363911f31f2656f9f66b4ba",
-        "authors": [
-          "James P. Jones"
-        ],
-        "locator": "Section 1, printed page 381 (PDF page 1). The sentence attributing the absence of composite solutions to J. P. Jones immediately follows the cubic congruence.",
-        "prior_credit": "James P. Jones posed the converse, recorded by Richard K. Guy in 1981 and stated as a conjecture by Richard J. McIntosh in 1995. The first proposal year is undetermined. McIntosh reported a finite search. Trevisan and Weber, Helou and Terjanian, and Hussein proved exclusions for particular families."
-      },
       "reading": {
         "en": {
           "statement": "For every composite positive integer $n$, the following holds.\n\n$$\\binom{2n-1}{n-1}\\not\\equiv 1 \\pmod{n^3}$$",
@@ -35,7 +23,43 @@
           "title": "Wolstenholme 定理的逆命题",
           "value": "Wolstenholme 定理给出了大于等于五的素数满足的一条二项式系数同余。逆命题问合数能否满足同一条同余。若猜想成立，这条同余就能在大于一的整数中刻画大于等于五的素数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=0、1 由 1 < n 排除。n=1 的通常二项式值为 1，模 1 同余成立，因此充要表述须保留 n>1。n=2、3 是素数，二项式值分别为 3、10，模 8、27 的余数分别为 3、10。联同正向定理，猜想等价于在 n>1 上同余成立当且仅当 n 是至少为 5 的素数。n=4 是最小合数，系数 35 模 64 余 35，纳入目标。",
+        "correspondence": {
+          "conclusion": "原命题排除普通二项式系数模 n³ 余一。Lean 证明须推出每个满足假设的 n 的这个同余之否定。否证须给出 wishpool_target_prop 的否定，一个满足该正向同余的合数即可导出。",
+          "correspondence": "中英文均为全称合数命题，题面和假设逐字对应冻结稿及管理引文。模数是同一个 n 的三次幂，二项式系数的两个下标和右端 1 与 Lean 相同，否定只作用在同余上。指定 KaTeX 0.19.1 严格渲染双语题面及假设共八处公式，均产生 MathML。",
+          "definitions": "n 是自然数。合数指 n > 1 且 n 非素数。Nat.choose (2 * n - 1) (n - 1) 是普通二项式系数。Nat.ModEq 比较该系数和 1 在模 n³ 下的余数。",
+          "hypotheses": "对任意 n : ℕ，命题依次要求 1 < n 和 ¬ Nat.Prime n。两条假设同时成立时才要求结论，涵盖偶合数、奇合数、素数幂和不同素因子的乘积，且无大小上界。",
+          "reviewer": "site-review-guaaWUZbEiaL4kl9QknuuNfgf1z57cUCbzxJnWhwYZc",
+          "scope": "本分项属于数论中的素数与模算术，是研究论文中记录的经典开放猜想。已核材料覆盖有限搜索、合数子族和条件归约。固定清单根目标讨论满足模四次幂的素数是否无限，印本第 385、387 页另外讨论平方模数分类及模五次幂的素数解。",
+          "source_statement": "McIntosh 的 Acta Arithmetica 71(4) 论文第 1 节印本第 381 页在同一段给出模 n³ 的同余和 n < 10⁹ 的计算范围，随后把无合数解的猜想归给 J. P. Jones。猜想句没有上界。 https://www.impan.pl/shop/publication/transaction/download/product/108561?download.pdf#page=1"
+        },
+        "dependencies": "目标文件只引入 Mathlib，使用自然数、Nat.Prime、Nat.choose 和 Nat.ModEq。Wolstenholme 正向定理只用于解释充要表述。此次完成题面与冻结 Lean 的静态对应审核。本站的证明或否证仍须核对题仓同一固定提交的必需 CI 结论及同一运行和尝试的产物。",
+        "domains": "变量只有 n : ℕ。合数前件将实际义务限定在全体正合数。指数 3 和右端 1 是常数，模数、二项式系数上标和下标都由同一 n 决定。",
+        "evidence": {
+          "audit_sha256": "d34c2db5b79997ff075deb567d7d1979ec5d6a6be46777dd588a83fdfe22593b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8152d1628e88495e0135b988b32274dd23e9987887bdf58c522705d8e520c632"
+        },
+        "nonvacuity": "最小合数 4 以及奇素数平方 9、含两个不同素因子的 15 都满足合数前件。实际计算分别得到模 64、729、3375 的余数 35、253、1260。它们检验了范围与符号，普遍断言仍是开放的。",
+        "preparer": "site-publication-4eb42dcdc39925e7cd9d3c894318c848f90d3da3",
+        "reviewer": "site-review-guaaWUZbEiaL4kl9QknuuNfgf1z57cUCbzxJnWhwYZc",
+        "source_sha256": "0fb60929a6c9e2359b752e4f4efd905282a2c35a1363911f31f2656f9f66b4ba",
+        "target_digest": "c4e15b4c6ba20fe9b4c6aee7743f4f802b943ab075ffa8b97faf2f1dfa8f73dd"
+      },
+      "source": {
+        "authors": [
+          "James P. Jones"
+        ],
+        "locator": "Section 1, printed page 381 (PDF page 1). The sentence attributing the absence of composite solutions to J. P. Jones immediately follows the cubic congruence.",
+        "path": "README.md",
+        "prior_credit": "James P. Jones posed the converse, recorded by Richard K. Guy in 1981 and stated as a conjecture by Richard J. McIntosh in 1995. The first proposal year is undetermined. McIntosh reported a finite search. Trevisan and Weber, Helou and Terjanian, and Hussein proved exclusions for particular families.",
+        "revision": "4eb42dcdc39925e7cd9d3c894318c848f90d3da3",
+        "sha256": "0fb60929a6c9e2359b752e4f4efd905282a2c35a1363911f31f2656f9f66b4ba"
+      },
+      "state": "ready",
+      "target_digest": "c4e15b4c6ba20fe9b4c6aee7743f4f802b943ab075ffa8b97faf2f1dfa8f73dd"
     }
   }
 }
