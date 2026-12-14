@@ -1,0 +1,23 @@
+# Lean4Human publication
+
+**Status: preparing**
+
+The portal freezes the statement below and registers the exact [Lean target](../../targets/proposition/Target.lean). The [Mathesis worksheet](../../PROPOSITION.md) describes source review and admission.
+
+## Title
+
+    Converse of Wolstenholme’s Theorem
+
+## Original statement
+
+    For every composite positive integer $n$, the following holds.
+    
+    $$\binom{2n-1}{n-1}\not\equiv 1 \pmod{n^3}$$
+
+## Source or original work
+
+    Richard J. McIntosh. On the converse of Wolstenholme’s Theorem. Acta Arithmetica 71(4), 381–389 (1995). DOI 10.4064/aa-71-4-381-389. Section 1, printed page 381 (PDF page 1), attributes the conjecture to James P. Jones. Richard K. Guy records the question in B31, page 47, of his 1981 book Unsolved Problems in Number Theory.
+
+## Definitions and assumptions
+
+    The variable $n$ is a nonprime natural number satisfying $n>1$.
